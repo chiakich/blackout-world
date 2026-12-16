@@ -1,0 +1,6 @@
+__pycache__/
+runs/
+world/generated/*
+!world/generated/.gitkeep
+world/gm_cache.json
+.DS_Store

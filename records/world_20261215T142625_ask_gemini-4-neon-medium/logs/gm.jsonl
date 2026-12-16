@@ -1,0 +1,5 @@
+{"sim_h": 0.02, "req": {"method": "GET", "host": "www.ptt.cc", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 0.02, "req": {"method": "GET", "host": "udn.com", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 0.02, "req": {"method": "GET", "host": "ptt.cc", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 0.02, "req": {"method": "GET", "host": "news.ltn.com.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 0.02, "req": {"method": "GET", "host": "www.dcard.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}

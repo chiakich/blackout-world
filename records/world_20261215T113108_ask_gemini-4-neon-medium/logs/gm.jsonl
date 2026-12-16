@@ -1,0 +1,17 @@
+{"sim_h": 0.01, "req": {"method": "GET", "host": "www.who.int", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 0.01, "req": {"method": "GET", "host": "news.pts.org.tw", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.01, "req": {"method": "GET", "host": "www.mohw.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.ptt.cc", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.water.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.epa.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.reddit.com", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "github.com", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.nhk.or.jp", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.who.int", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "gisaid.org", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.cdc.gov", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.ntuh.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.tpech.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 8.02, "req": {"method": "GET", "host": "www.ptt.cc", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 20.09, "req": {"method": "GET", "host": "status.anthropic.com", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": null, "drop": true, "error": null}
+{"sim_h": 20.09, "req": {"method": "GET", "host": "www.cht.com.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}

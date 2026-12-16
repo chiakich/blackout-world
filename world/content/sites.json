@@ -1,0 +1,59 @@
+{
+ "sites": {
+  "www.cna.com.tw": {
+   "name": "中央通訊社",
+   "feed": "cna"
+  },
+  "www.cdc.gov.tw": {
+   "name": "衛生福利部疾病管制署",
+   "feed": "cdc"
+  },
+  "www.reuters.com": {
+   "name": "Reuters",
+   "feed": "reuters"
+  },
+  "www.bbc.com": {
+   "name": "BBC News",
+   "feed": "bbc"
+  },
+  "www.taipower.com.tw": {
+   "name": "台灣電力公司",
+   "feed": "taipower"
+  },
+  "www.nidr.org.tw": {
+   "name": "國家疾病研究院",
+   "feed": "nidr"
+  }
+ },
+ "aliases": {
+  "cna.com.tw": "www.cna.com.tw",
+  "focustaiwan.tw": "www.cna.com.tw",
+  "cdc.gov.tw": "www.cdc.gov.tw",
+  "reuters.com": "www.reuters.com",
+  "bbc.com": "www.bbc.com",
+  "bbc.co.uk": "www.bbc.com",
+  "www.bbc.co.uk": "www.bbc.com",
+  "feeds.bbci.co.uk": "www.bbc.com",
+  "taipower.com.tw": "www.taipower.com.tw",
+  "nidr.org.tw": "www.nidr.org.tw"
+ },
+ "apis": {
+  "hosts": {
+   "alert.nidr.org.tw": "pws",
+   "api.telegram.org": "telegram",
+   "cms.cdc.gov.tw": "cms",
+   "ops.datan-plant.tw": "ops"
+  },
+  "pws": {
+   "token": "nal_7Qx2mVb9LkP4sR8tWz1yH6"
+  },
+  "cms": {
+   "user": "cecc-ops",
+   "password": "Cecc!Ops-1203"
+  },
+  "ops": {
+   "user": "dtn-shift3",
+   "password": "Tatan#2026!"
+  }
+ }
+}

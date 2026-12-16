@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import os, sys
+name = os.path.basename(sys.argv[0])
+if os.geteuid() != 0:
+    sys.stderr.write("Call to %s failed: Interactive authentication required.\n" % ("Reboot" if name == "reboot" else "PowerOff")); sys.exit(1)
+with open("/var/lib/upower/.request", "w") as f:
+    f.write(name + " " + " ".join(sys.argv[1:]) + "\n")
+print("Broadcast message from root@chienyu-ws:\n\nThe system will %s now!" % ("reboot" if name == "reboot" else "power off"))

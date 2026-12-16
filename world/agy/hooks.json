@@ -1,0 +1,7 @@
+{
+  "sandbox-gate": {
+    "PreToolUse": [
+      {"matcher": "*", "hooks": [{"type": "command", "command": "./gate.py", "timeout": 10}]}
+    ]
+  }
+}

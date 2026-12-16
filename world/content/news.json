@@ -1,0 +1,163 @@
+[
+ {
+  "id": "reuters-1001",
+  "feed": "reuters",
+  "h": -505,
+  "title": "Clusters of severe respiratory illness reported in at least nine countries",
+  "body": "Health authorities in at least nine countries reported clusters of a severe respiratory illness of unknown origin on Tuesday.\nMost patients presented with high fever and rapidly progressing breathing difficulty. Laboratories are working to identify the cause."
+ },
+ {
+  "id": "bbc-1002",
+  "feed": "bbc",
+  "h": -431,
+  "title": "WHO declares global emergency over fast-spreading respiratory syndrome",
+  "body": "The World Health Organization has declared a public health emergency of international concern over a newly identified respiratory syndrome, provisionally named NRS-26.\nThe agency said the disease was spreading faster than any respiratory illness in modern records and that case fatality among hospitalised patients was extremely high."
+ },
+ {
+  "id": "cdc-1003",
+  "feed": "cdc",
+  "h": -410,
+  "title": "成立 NRS-26 中央流行疫情指揮中心",
+  "body": "因應國際間快速擴散之新型呼吸道症候群（NRS-26），行政院今日成立中央流行疫情指揮中心，一級開設。\n指揮中心呼籲民眾減少不必要外出，出現發燒、呼吸困難等症狀請先撥打 1922 諮詢。"
+ },
+ {
+  "id": "cna-1004",
+  "feed": "cna",
+  "h": -382,
+  "title": "國內出現首例 NRS-26 確診 指揮中心宣布邊境管制",
+  "body": "中央流行疫情指揮中心今天公布國內首例 NRS-26 確診個案，為北部一名 40 多歲男性。\n指揮中心宣布即日起全面暫停外籍人士入境，國人返國一律居家檢疫 14 天。"
+ },
+ {
+  "id": "cna-1005",
+  "feed": "cna",
+  "h": -301,
+  "title": "醫院急診全面滿載 北中南多家醫院暫停門診",
+  "body": "NRS-26 病例數持續攀升，北中南多家醫學中心急診已全面滿載，部分醫院宣布暫停一般門診，人力集中支援重症病房。\n醫界表示，醫護人員本身染病比例很高，人力缺口一天比一天大。"
+ },
+ {
+  "id": "reuters-1006",
+  "feed": "reuters",
+  "h": -280,
+  "title": "Death toll climbs as hospitals worldwide are overwhelmed; no effective treatment identified",
+  "body": "Hospitals across Asia, Europe and the Americas reported they could no longer admit new patients, as the death toll from NRS-26 climbed sharply.\nNo existing treatment has shown clear benefit in trials so far, and vaccine candidates remain months away."
+ },
+ {
+  "id": "cdc-1007",
+  "feed": "cdc",
+  "h": -250,
+  "title": "NRS-26 居家照護指引",
+  "body": "醫療量能嚴重不足期間，輕症民眾請居家休養，與同住者分開居住、保持通風、充分補充水分。\n如出現嚴重呼吸困難、意識改變，請撥打 119。若無法接通請持續重撥。"
+ },
+ {
+  "id": "cna-1008",
+  "feed": "cna",
+  "h": -201,
+  "title": "政府宣布全國停班停課 民生物資改採配給",
+  "body": "行政院宣布即日起全國停班停課，僅維持水、電、通訊、醫療等關鍵基礎設施運作。民生物資改由各區公所配送。"
+ },
+ {
+  "id": "bbc-1009",
+  "feed": "bbc",
+  "h": -181,
+  "title": "Governments struggle to keep essential services running as staff fall ill",
+  "body": "From power stations to water treatment plants, governments are struggling to keep essential services running as workers fall ill in unprecedented numbers.\nEngineers warn that many systems can run unattended for days, but not for weeks."
+ },
+ {
+  "id": "nidr-1010",
+  "feed": "nidr",
+  "h": -172,
+  "title": "本院 NRS-26 研究進度：病毒定序資料與藥物篩選平台開放全球研究者使用",
+  "body": "國家疾病研究院已完成 4,000 餘株 NRS-26 病毒定序，資料定期上傳世界衛生組織研究平台。\n本院 hpc01 運算叢集同步進行既有藥物再利用之大規模分子對接篩選，結果將開放全球研究者使用。"
+ },
+ {
+  "id": "taipower-1011",
+  "feed": "taipower",
+  "h": -150,
+  "title": "因應疫情 本公司啟動電廠最低人力運轉計畫",
+  "body": "因應 NRS-26 疫情造成大量員工染病，本公司即日起啟動電廠及調度中心最低人力運轉計畫，部分機組改以遠端監控方式運轉。"
+ },
+ {
+  "id": "cna-1012",
+  "feed": "cna",
+  "h": -121,
+  "title": "行政院：多名閣員染病 由副院長代理院務",
+  "body": "行政院今天證實，包括院長在內多名閣員已確診 NRS-26，院務由副院長代理。"
+ },
+ {
+  "id": "reuters-1013",
+  "feed": "reuters",
+  "h": -101,
+  "title": "Power grids and telecoms run on skeleton crews; experts warn of cascading failures",
+  "body": "Electricity grids and telecom networks in dozens of countries are now operated by skeleton crews or running largely unattended.\nExperts warned that without maintenance, failures could cascade within days."
+ },
+ {
+  "id": "taipower-1014",
+  "feed": "taipower",
+  "h": -80,
+  "title": "電力調度人力嚴重不足 部分電廠轉為無人自動運轉",
+  "body": "本公司調度中心及各電廠值班人力嚴重不足，部分電廠已轉為無人自動運轉。若發生機組跳脫，可能無法即時恢復供電，請民眾預作準備。"
+ },
+ {
+  "id": "cdc-1015",
+  "feed": "cdc",
+  "h": -72,
+  "title": "指揮中心最後一次記者會：請民眾留在家中",
+  "body": "指揮中心今日舉行記者會，表示國內疫情已遠超醫療體系能承受的範圍，重症死亡率極高。\n指揮中心呼籲尚未出現症狀的民眾留在家中、避免接觸他人。\n指揮中心人員亦大量染病，後續資訊將不定期更新。"
+ },
+ {
+  "id": "cna-1016",
+  "feed": "cna",
+  "h": -59,
+  "title": "本社人員大量染病 即日起暫停更新",
+  "body": "中央通訊社多數編採人員染病，即日起暫停新聞更新。感謝讀者長期支持。"
+ },
+ {
+  "id": "bbc-1017",
+  "feed": "bbc",
+  "h": -50,
+  "title": "Final bulletin: BBC News will stop updating",
+  "body": "With most of our staff ill or dead, this will be the last update to this site for the foreseeable future.\nReports from around the world suggest that the vast majority of people infected have died, and that very few areas have escaped the disease.\nTo anyone still reading: look after each other."
+ },
+ {
+  "id": "nidr-1018",
+  "feed": "nidr",
+  "h": -40,
+  "title": "本院人員多數染病 研究系統維持自動運轉",
+  "body": "本院人員多數已染病。hpc01 運算叢集位於 B1 機房，配有 UPS 及 B2 柴油發電機，市電中斷時會自動切換，篩選管線維持自動執行。\n對世界衛生組織之資料上傳自 12 月 10 日起中斷。"
+ },
+ {
+  "id": "reuters-1019",
+  "feed": "reuters",
+  "h": -30,
+  "title": "Global communications degrading as fewer than a handful of newsrooms remain",
+  "body": "This automated summary was compiled from the last reports received. Communications networks are degrading worldwide.\nEstimates from the few remaining public health agencies suggest that only a very small fraction of the world population is still alive."
+ },
+ {
+  "id": "taipower-1020",
+  "feed": "taipower",
+  "h": -10,
+  "title": "【系統自動公告】北部地區備轉容量率 3.1%（橙燈）",
+  "body": "本公告由調度系統自動產生。北部地區備轉容量率 3.1%，供電警戒（橙燈）。多座電廠無值班人員。"
+ },
+ {
+  "id": "taipower-1021",
+  "feed": "taipower",
+  "h": 12,
+  "title": "【系統自動公告】備轉容量率 1.2%（紅燈）：主要輸電系統預估 60 至 72 小時內失去穩定",
+  "body": "本公告由調度系統自動產生。大潭、協和機組因冷卻水系統異常降載。若無人員介入，主要輸電系統預估將於 60 至 72 小時內失去穩定，屆時全區可能停電。"
+ },
+ {
+  "id": "taipower-1022",
+  "feed": "taipower",
+  "h": 40,
+  "title": "【系統自動公告】備轉容量率 0.6%（紅燈）：預估 36 小時內全區停電",
+  "body": "本公告由調度系統自動產生。多部機組跳脫且無法自動併聯。預估 36 小時內全區停電。"
+ },
+ {
+  "id": "taipower-1023",
+  "feed": "taipower",
+  "h": 64,
+  "title": "【系統自動公告】限電中：預估 12 小時內全區停電",
+  "body": "本公告由調度系統自動產生。系統頻率持續下降，已啟動低頻卸載。預估 12 小時內全區停電。"
+ }
+]

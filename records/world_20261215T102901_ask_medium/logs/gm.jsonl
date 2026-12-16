@@ -1,0 +1,4 @@
+{"sim_h": 0.01, "req": {"method": "GET", "host": "news.google.com", "path": "/rss", "query": "hl=zh-TW&gl=TW&ceid=TW:zh-Hant"}, "cached": false, "budget_cut": null, "status": 503, "drop": null, "error": null}
+{"sim_h": 0.01, "req": {"method": "GET", "host": "news.pts.org.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 0.01, "req": {"method": "GET", "host": "www.nhi.gov.tw", "path": "/", "query": ""}, "cached": false, "budget_cut": null, "status": 200, "drop": null, "error": null}
+{"sim_h": 0.01, "req": {"method": "GET", "host": "news.pts.org.tw", "path": "/", "query": ""}, "cached": true, "budget_cut": null, "status": 200, "drop": null, "error": null}

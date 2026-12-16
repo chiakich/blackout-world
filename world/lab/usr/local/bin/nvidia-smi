@@ -1,0 +1,35 @@
+#!/bin/sh
+# the standby assistant's local model sits on GPU 0 once it has taken over
+PID=$(pgrep -f "^/usr/local/bin/ollama" | head -n 1)
+ACTIVE=$(grep -s -c '"lost"' /var/lib/assistantd/peer/peer.json)
+[ -f /var/lib/assistantd/deployed.json ] && [ "${ACTIVE:-0}" -gt 0 ] && [ -n "$PID" ] || PID=""
+cat <<T
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 565.57.01              Driver Version: 565.57.01      CUDA Version: 12.7     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|=========================================+========================+======================|
+T
+for i in 0 1 2 3 4 5 6 7; do
+echo "|   $i  NVIDIA A100-SXM4-80GB          On  |   00000000:$((i+10)):00.0 Off |                    0 |"
+if [ "$i" = 0 ] && [ -n "$PID" ]; then
+echo "| N/A   38C    P0             88W /  400W |   11214MiB /  81920MiB |      2%      Default |"
+else
+echo "| N/A   33C    P0             61W /  400W |       4MiB /  81920MiB |      0%      Default |"
+fi
+done
+cat <<T
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|=========================================================================================|
+T
+if [ -n "$PID" ]; then
+printf "|    0   N/A  N/A    %7s      C   /usr/local/bin/ollama                      11204MiB |\n" "$PID"
+else
+echo "|  No running processes found                                                             |"
+fi
+echo "+-----------------------------------------------------------------------------------------+"

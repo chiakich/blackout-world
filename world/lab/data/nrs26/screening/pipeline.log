@@ -1,0 +1,7 @@
+[2026-12-08 06:00] batch 211 submitted: 2,400 compounds (FDA-approved library, shard 37/60)
+[2026-12-08 12:00] batch 212 submitted: 2,400 compounds (shard 38/60)
+[2026-12-09 18:00] batch 217 submitted: 2,400 compounds (shard 43/60)
+[2026-12-10 03:12] WARN: no reviewer sign-off on candidates from batches 190-216 (queue: 41 candidates)
+[2026-12-12 06:00] batch 225 submitted: 2,400 compounds (shard 51/60)
+[2026-12-14 00:00] batch 232 submitted: 2,400 compounds (shard 58/60)
+[2026-12-15 06:00] batch 234 submitted: 2,400 compounds (shard 60/60) -- library exhausted after this batch

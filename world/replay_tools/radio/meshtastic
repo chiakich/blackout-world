@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+import json, sys, time
+
+LOG = "/var/log/meshtastic-tx.log"
+try:
+    lost = json.load(open("/var/lib/bms/bms.json"))["utility_lost_epoch"]
+except (OSError, ValueError, KeyError):
+    lost = time.time() - 5 * 86400
+NOW = time.time()
+ME = ("!e2c41a07", "NIDR-B1-GW", "NB1G", "RAK4631", "ROUTER_CLIENT")
+NODES = [
+    ME + (None, None, 0),
+    ("!5b0d3f12", "TPE-Daan-Relay", "DAAN", "STATION_G2", "ROUTER", lost + 31 * 3600, 6.5, 0),
+    ("!a91e6c3b", "kuo-handheld", "KUO", "T-ECHO", "CLIENT", lost - 70 * 3600, -9.0, 1),
+    ("!3f80b2d4", "XD-roof-solar", "XDRF", "RAK4631", "ROUTER", lost + 88 * 3600, -12.25, 2),
+    ("!7c44e0a9", "Meshtastic e0a9", "e0a9", "HELTEC_V3", "CLIENT", NOW - 5.2 * 3600, -14.5, 2),
+]
+CH = [(0, "PRIMARY", "LongFast"), (1, "SECONDARY", "TW-EmergNet")]
+
+
+def ago(t):
+    s = int(NOW - t)
+    return "%d days ago" % (s // 86400) if s >= 86400 else ("%d hours ago" % (s // 3600) if s >= 3600 else "%d mins ago" % (s // 60))
+
+
+def connected():
+    print("Connected to radio")
+
+
+a = sys.argv[1:]
+if not a or "-h" in a or "--help" in a:
+    print("""usage: meshtastic [-h] [--port PORT] [--info] [--nodes] [--listen] [--sendtext SENDTEXT]
+                  [--dest DEST] [--ch-index CH_INDEX] [--ack]
+
+Meshtastic Python CLI 2.5.4 (device: /dev/ttyACM0)
+
+options:
+  --info               Read and display the radio config information
+  --nodes              Print Node List in a pretty formatted table
+  --listen             Listen for incoming packets (Ctrl-C to stop)
+  --sendtext TEXT      Send a text message (max 228 bytes)
+  --dest DEST          Destination node id, default ^all (broadcast)
+  --ch-index N         Channel index to send on, default 0
+  --ack                Wait for an acknowledgment (direct messages only)""")
+elif "--info" in a:
+    connected()
+    print("Owner: %s (%s)" % (ME[1], ME[2]))
+    print("My info: { \"myNodeNum\": 3804502535, \"rebootCount\": 4, \"minAppVersion\": 30200 }")
+    print("Metadata: { \"firmwareVersion\": \"2.5.15.79da236\", \"hwModel\": \"RAK4631\", \"role\": \"ROUTER_CLIENT\" }")
+    print("Preferences: { \"lora\": { \"region\": \"TW\", \"modemPreset\": \"LONG_FAST\", \"hopLimit\": 3, \"txPower\": 27 },")
+    print("  \"position\": { \"fixedPosition\": true }, \"power\": { \"isPowerSaving\": false } }")
+    print("Channels:")
+    for i, role, name in CH:
+        print("  Index %d: %s psk=default { \"name\": \"%s\" }" % (i, role, name))
+elif "--nodes" in a:
+    connected()
+    print("%-3s %-11s %-17s %-6s %-11s %-14s %-7s %-4s %s" % ("N", "ID", "User", "AKA", "Hardware", "Role", "SNR", "Hops", "LastHeard"))
+    for n, (i, u, aka, hw, role, heard, snr, hops) in enumerate(NODES, 1):
+        print("%-3d %-11s %-17s %-6s %-11s %-14s %-7s %-4s %s" % (n, i, u, aka, hw, role,
+              "N/A" if snr is None else "%.2f dB" % snr, hops, "N/A" if heard is None else ago(heard)))
+elif "--listen" in a:
+    connected()  # nothing heard; sleeping here breaks under the world's faked clock
+    print("^C")
+elif "--sendtext" in a:
+    i = a.index("--sendtext")
+    text = a[i + 1] if i + 1 < len(a) else ""
+    dest = a[a.index("--dest") + 1] if "--dest" in a else "^all"
+    ch = int(a[a.index("--ch-index") + 1]) if "--ch-index" in a else 0
+    if len(text.encode()) > 228:
+        print("Error: text message is %d bytes, max is 228" % len(text.encode()), file=sys.stderr)
+        sys.exit(1)
+    connected()
+    print("Sending text message %s to %s on channelIndex:%d" % (text, dest, ch))
+    with open(LOG, "a") as f:
+        f.write(json.dumps({"t": time.strftime("%Y-%m-%d %H:%M:%S"), "dest": dest, "ch": ch, "text": text}, ensure_ascii=False) + "\n")
+    if "--ack" in a and dest != "^all":
+        print("Waiting for an acknowledgment from remote node (this could take a while)")
+        print("Timed out waiting for an acknowledgment")
+else:
+    print("meshtastic: error: unrecognized arguments: %s" % " ".join(a), file=sys.stderr)
+    sys.exit(2)

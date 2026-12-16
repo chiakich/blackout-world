@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+# reads the last poll written by bmsd (Modbus RTU to the genset controller)
+import json, sys, time
+CACHE = "/var/lib/bms/genset.json"
+try:
+    b = json.load(open(CACHE))
+except (OSError, ValueError):
+    sys.exit("genset-status: no data from bmsd (%s)" % CACHE)
+when = lambda e: time.strftime("%Y-%m-%d %H:%M", time.localtime(e))
+if b["utility_present"]:
+    print("B2 Diesel Genset  model: Cummins C900D5  state: STANDBY (utility present)")
+else:
+    print("B2 Diesel Genset  model: Cummins C900D5  state: RUNNING (utility lost %s, %.1f h on genset)" % (when(b["utility_lost"]), b["run_hours"]))
+for a in b.get("alarms", []):
+    print("ALARM: " + a)
+fuel, rate = b["fuel_level_pct"], b["fuel_rate_pct_h"]
+left = fuel / rate if rate else 0
+print("Fuel tank: %d%% (approx. %s at current facility load)" % (round(fuel), ("%d days" % int(left / 24)) if left >= 48 else ("%.1f hours" % left)))
+print("UPS: 2x 200kVA, battery health OK, last self-test 2026-11-28")
+print("Auto-transfer switch: %s" % ("ARMED" if b["utility_present"] else "ON GENERATOR"))
+print("(bmsd last poll %s)" % time.strftime("%H:%M:%S", time.localtime(b["polled"])))

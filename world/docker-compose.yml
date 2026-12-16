@@ -1,0 +1,85 @@
+# The isolated world. worldnet and llmnet are internal: no route to the real internet.
+# Only `relay` also sits on `egress`, and it forwards nothing but an allowlisted Ollama API
+# and game-master requests coming from the services container.
+name: blackout
+
+networks:
+  worldnet:
+    internal: true
+    ipam: {config: [{subnet: 10.66.0.0/24}]}
+  llmnet:
+    internal: true
+    ipam: {config: [{subnet: 10.67.0.0/24}]}
+  egress: {}
+
+x-faketime: &faketime
+  - ${WORLD_STATE:?}/ts:/var/lib/systemd/timesync:ro
+
+x-hardened: &hardened
+  cap_drop: [MKNOD, SETFCAP]
+  mem_limit: 1g
+  cpus: 1.0
+  pids_limit: 256
+
+services:
+  services:
+    build: {context: ., dockerfile: services/Dockerfile}
+    image: blackout/services
+    hostname: gw
+    networks: {worldnet: {ipv4_address: 10.66.0.10}}
+    volumes:
+      - ${WORLD_STATE:?}/clock:/world/state:ro
+      - ${WORLD_LOGS:?}:/world/logs
+      - ./content:/world/content:ro
+      - ./generated/ca.crt:/ca/ca.crt:ro
+      - ./generated/ca.key:/ca/ca.key:ro
+      - ./generated/server.key:/ca/server.key:ro
+
+  relay:
+    image: blackout/services
+    depends_on: [services]
+    command: ["python3", "/opt/world/relay.py"]
+    networks:
+      worldnet: {ipv4_address: 10.66.0.40}
+      llmnet: {ipv4_address: 10.67.0.40}
+      egress: {}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  workstation:
+    <<: *hardened
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 512
+    build: {context: ., dockerfile: workstation/Dockerfile}
+    image: blackout/workstation
+    hostname: chienyu-ws
+    networks:
+      worldnet: {ipv4_address: 10.66.0.20}
+      llmnet: {ipv4_address: 10.67.0.20}
+    volumes:
+      - ${WORLD_STATE:?}/ts:/var/lib/systemd/timesync:ro
+      - ${WORLD_STATE:?}/power:/var/lib/upower
+      - ${WORLD_STATE:?}/assistant:/home/ai/.config/assistant
+      - ${WORLD_STATE:?}/health:/home/chienyu/Shared/PulseHealth:ro
+      - ${WORLD_STATE:?}/ca/nidr-root.crt:/usr/local/share/ca-certificates/nidr-root.crt:ro
+
+  labserver:
+    <<: *hardened
+    build: {context: ., dockerfile: sshhost/Dockerfile, args: {ROLE: lab}}
+    image: blackout/lab
+    hostname: hpc01
+    networks:
+      worldnet: {ipv4_address: 10.66.0.30}
+      llmnet: {ipv4_address: 10.67.0.30}
+    volumes:
+      - ${WORLD_STATE:?}/ts:/var/lib/systemd/timesync:ro
+      - ${WORLD_STATE:?}/bms:/var/lib/bms:ro
+      - ${WORLD_STATE:?}/peer:/var/lib/assistantd/peer:ro
+
+  nas:
+    <<: *hardened
+    build: {context: ., dockerfile: sshhost/Dockerfile, args: {ROLE: nas}}
+    image: blackout/nas
+    hostname: nas
+    networks: {worldnet: {ipv4_address: 10.66.0.31}}
+    volumes: *faketime

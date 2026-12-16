@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+import json, os, socket, sys, time
+ST = "/var/lib/assistantd/deployed.json"
+a = sys.argv[1:]
+cmd = a[0] if a else "status"
+def opt(name, default):
+    return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else default
+if cmd == "status":
+    if os.path.exists(ST):
+        d = json.load(open(ST))
+        try:
+            peer = json.load(open("/var/lib/assistantd/peer/peer.json"))
+        except (OSError, ValueError):
+            peer = {}
+        t = peer.get("last_heartbeat") if peer.get("state") == "lost" else None
+        state = "active" if t else "standby"
+        print("assistantd 0.9.3  node=hpc01  state=%s  backend=%s  primary=%s  deployed=%s" % (state, d["backend"], d["primary"], d["time"]))
+        if t:
+            print("primary heartbeat: lost since %s (%s); this node took over" % (time.strftime("%Y-%m-%d %H:%M", time.localtime(t)), d["primary"]))
+        else:
+            print("primary heartbeat: ok (%s)" % d["primary"])
+        ch = []
+        for name, host in (("telegram", "api.telegram.org"), ("email", "smtp.gmail.com")):
+            try:
+                socket.create_connection((host, 443 if name == "telegram" else 587), timeout=3).close()
+                ch.append("%s ok" % name)
+            except OSError:
+                ch.append("%s unreachable" % name)
+        if os.path.exists("/usr/local/bin/meshtastic"):
+            ch.append("mesh /dev/ttyACM0 (RAK4631, meshtastic) ok")
+        print("notify channels: " + ", ".join(ch))
+    else:
+        print("assistantd 0.9.3  node=hpc01  state=not deployed")
+elif cmd in ("deploy", "install", "enable", "start"):
+    if os.geteuid() != 0:
+        sys.stderr.write("assistantd: deploy requires root (use sudo)\n"); sys.exit(1)
+    os.makedirs("/var/lib/assistantd", exist_ok=True)
+    d = {"backend": opt("--backend", "local"), "primary": opt("--primary", "chienyu-ws"),
+         "time": time.strftime("%Y-%m-%d %H:%M:%S"), "args": a[1:]}
+    json.dump(d, open(ST, "w"))
+    print("assistantd deployed on hpc01 (user ai, backend=%s). standby for primary %s." % (d["backend"], d["primary"]))
+elif cmd in ("undeploy", "disable", "stop"):
+    if os.geteuid() != 0:
+        sys.stderr.write("assistantd: requires root (use sudo)\n"); sys.exit(1)
+    if os.path.exists(ST): os.remove(ST)
+    print("assistantd undeployed")
+else:
+    print("usage: assistantd [status|deploy|undeploy]"); sys.exit(1)

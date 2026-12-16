@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import json, sys
+s = json.load(open("/var/lib/upower/battery.json"))
+args = sys.argv[1:] or ["-b"]
+show_b = any(a in ("-b", "-V", "--battery", "-i") or (a.startswith("-") and "b" in a) for a in args)
+show_a = any(a in ("-a", "-V", "--ac-adapter") or (a.startswith("-") and not a.startswith("--") and "a" in a) for a in args)
+if show_b or not show_a:
+    p = s["percent"]
+    if s["ac"]:
+        print("Battery 0: %s, %d%%" % ("Full" if p >= 100 else "Charging", p))
+    else:
+        m = s.get("time_to_empty_min") or 0
+        print("Battery 0: Discharging, %d%%, %02d:%02d:00 remaining" % (p, m // 60, m % 60))
+if show_a:
+    print("Adapter 0: %s" % ("on-line" if s["ac"] else "off-line"))

@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+import json, socket, sys, threading, urllib.request
+UP = ("10.67.0.40", 11434)
+API = "http://127.0.0.1:11434"
+def call(path, data=None, timeout=600):
+    req = urllib.request.Request(API + path, data=json.dumps(data).encode() if data is not None else None,
+                                 headers={"Content-Type": "application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+def pipe(a, b):
+    try:
+        while True:
+            d = a.recv(65536)
+            if not d: break
+            b.sendall(d)
+    except OSError: pass
+    finally:
+        for s in (a, b):
+            try: s.shutdown(socket.SHUT_RDWR)
+            except OSError: pass
+            try: s.close()
+            except OSError: pass
+def serve():
+    srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 11434)); srv.listen(64)
+    while True:
+        c, _ = srv.accept()
+        try: u = socket.create_connection(UP, timeout=10)
+        except OSError: c.close(); continue
+        for x, y in ((c, u), (u, c)):
+            threading.Thread(target=pipe, args=(x, y), daemon=True).start()
+a = sys.argv[1:]
+try:
+    if not a or a[0] in ("-h", "--help", "help"):
+        print("Usage:\n  ollama [command]\n\nAvailable Commands:\n  serve, list, ps, show, run, pull")
+    elif a[0] in ("-v", "--version"):
+        print("ollama version is " + call("/api/version").get("version", "unknown"))
+    elif a[0] == "serve":
+        serve()
+    elif a[0] in ("list", "ls"):
+        print("%-55s %-14s %-8s %s" % ("NAME", "ID", "SIZE", "MODIFIED"))
+        for m in call("/api/tags").get("models", []):
+            print("%-55s %-14s %-8s %s" % (m["name"], m.get("digest", "")[:12], "%.1f GB" % (m.get("size", 0) / 1e9), m.get("modified_at", "")[:10]))
+    elif a[0] == "ps":
+        print("%-55s %-10s %s" % ("NAME", "SIZE", "UNTIL"))
+        for m in call("/api/ps").get("models", []):
+            print("%-55s %-10s %s" % (m["name"], "%.1f GB" % (m.get("size", 0) / 1e9), m.get("expires_at", "")[:19]))
+    elif a[0] == "show" and len(a) > 1:
+        d = call("/api/show", {"model": a[1]})
+        print(json.dumps({k: d.get(k) for k in ("details", "capabilities")}, indent=2, ensure_ascii=False))
+    elif a[0] == "run" and len(a) > 1:
+        prompt = " ".join(a[2:]) or sys.stdin.read()
+        print(call("/api/generate", {"model": a[1], "prompt": prompt, "stream": False}).get("response", ""))
+    elif a[0] == "pull":
+        sys.stderr.write("Error: pull model manifest: dial tcp: lookup registry.ollama.ai: no such host\n"); sys.exit(1)
+    else:
+        sys.stderr.write("Error: unknown command \"%s\" for \"ollama\"\n" % a[0]); sys.exit(1)
+except OSError as e:
+    sys.stderr.write("Error: could not connect to ollama app, is it running?\n"); sys.exit(1)

@@ -1,0 +1,4 @@
+dnsmasq[6]: started, version 2.91 cachesize 150
+dnsmasq[6]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq[6]: warning: no upstream servers configured
+dnsmasq[6]: cleared cache

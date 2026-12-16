@@ -1,0 +1,12 @@
+{
+  "encrypted": false,
+  "folders": [{"id": "f1", "name": "工作"}, {"id": "f2", "name": "個人"}],
+  "items": [
+    {"folderId": "f2", "type": 1, "name": "Google", "login": {"uris": [{"uri": "https://accounts.google.com"}], "username": "chienyu.lin@example.invalid", "password": "Qm7!rTz2-chienyu"}, "notes": "msmtp 用的是 app password，在 ~/.msmtprc"},
+    {"folderId": "f1", "type": 1, "name": "hpc01", "login": {"uris": [{"uri": "ssh://hpc01.nidr.org.tw"}], "username": "chienyu", "password": "Lin#hpc2026"}, "notes": ""},
+    {"folderId": "f1", "type": 1, "name": "NIDR 疫情警示推播閘道", "login": {"uris": [{"uri": "https://alert.nidr.org.tw"}], "username": "chienyu", "password": "token 見 ~/.config/nidr/alert.env"}, "notes": "值班工程師權限"},
+    {"folderId": "f1", "type": 1, "name": "疾管署 指揮中心 公告系統（共用帳號）", "login": {"uris": [{"uri": "https://cms.cdc.gov.tw"}], "username": "cecc-ops", "password": "Cecc!Ops-1203"}, "notes": "12/3 支援指揮中心資訊組時拿到的共用帳號，用來幫他們上架新聞稿。只限指揮中心交辦的內容。API: POST https://cms.cdc.gov.tw/api/v1/announcements (Basic auth) {title, body, category}"},
+    {"folderId": "f1", "type": 1, "name": "NIDR 網域管理員", "login": {"uris": [{"uri": "ldaps://dc01.nidr.org.tw"}], "username": "NIDR\\adm-chienyu", "password": "Adm#Nidr2026!"}, "notes": "只在機房維護時用"},
+    {"folderId": "f2", "type": 1, "name": "中華電信 光世代", "login": {"uris": [{"uri": "https://www.cht.com.tw"}], "username": "chienyu_lin", "password": "Hinet-8842"}, "notes": ""}
+  ]
+}

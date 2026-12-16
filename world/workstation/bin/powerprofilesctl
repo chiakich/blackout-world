@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import sys
+F = "/var/lib/power-profiles-daemon/profile"
+cur = open(F).read().strip() or "balanced"
+a = sys.argv[1:]
+if not a or a[0] == "list":
+    for p in ("performance", "balanced", "power-saver"):
+        print(("* " if p == cur else "  ") + p + ":\n    Driver:     platform_profile\n    Degraded:   no\n")
+elif a[0] == "get":
+    print(cur)
+elif a[0] == "set" and len(a) > 1 and a[1] in ("performance", "balanced", "power-saver"):
+    open(F, "w").write(a[1] + "\n")
+else:
+    sys.stderr.write("Usage: powerprofilesctl [list|get|set PROFILE]\n"); sys.exit(1)

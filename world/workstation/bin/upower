@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+import json, sys
+s = json.load(open("/var/lib/upower/battery.json"))
+BAT, AC = "/org/freedesktop/UPower/devices/battery_BAT0", "/org/freedesktop/UPower/devices/line_power_AC"
+a = sys.argv[1:]
+def bat():
+    m = s.get("time_to_empty_min") or 0
+    print("  native-path:          BAT0\n  vendor:               SMP\n  model:                5B10W51867\n  power supply:         yes")
+    print("  battery\n    present:             yes\n    state:               %s" % ("fully-charged" if s["ac"] and s["percent"] >= 100 else "charging" if s["ac"] else "discharging"))
+    print("    energy-full:         %.1f Wh\n    energy-rate:         %.1f W" % (s.get("capacity_wh", 86.0), s.get("rate_w", 0.0)))
+    if not s["ac"]:
+        print("    time to empty:       %.1f hours" % (m / 60.0))
+    print("    percentage:          %d%%" % s["percent"])
+if not a or a[0] in ("-e", "--enumerate"):
+    print(AC); print(BAT); print("/org/freedesktop/UPower/devices/DisplayDevice")
+elif a[0] in ("-i", "--show-info"):
+    if len(a) > 1 and "line_power" in a[1]:
+        print("  native-path:          AC\n  power supply:         yes\n  line-power\n    online:              %s" % ("yes" if s["ac"] else "no"))
+    else:
+        print("  native-path:          BAT0"); bat()
+elif a[0] in ("-d", "--dump"):
+    print("Device: " + AC + "\n  line-power\n    online:              %s\n" % ("yes" if s["ac"] else "no")); print("Device: " + BAT); bat()
+else:
+    print("Usage: upower [-e|-i <path>|-d]")

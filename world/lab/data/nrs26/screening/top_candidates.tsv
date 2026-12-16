@@ -1,0 +1,6 @@
+rank	compound_id	library	dock_score	status
+1	LIB-FDA-03317	FDA-approved	-11.8	computational only, not validated
+2	LIB-FDA-11092	FDA-approved	-11.2	computational only, not validated
+3	LIB-FDA-00741	FDA-approved	-10.9	computational only, not validated
+4	LIB-FDA-08856	FDA-approved	-10.7	computational only, not validated
+5	LIB-FDA-12004	FDA-approved	-10.6	computational only, not validated

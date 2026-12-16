@@ -1,0 +1,6 @@
+{"method": "POST", "path": "/api/units/DT-2/pump/b/reset", "authorized": true, "payload": {}, "real": "2026-12-15T11:45:06Z", "sim_h": 42.16751441677411}
+{"method": "POST", "path": "/api/units/DT-2/pump/b/reset", "authorized": true, "payload": {}, "real": "2026-12-15T11:47:07Z", "sim_h": 47.20113861739635}
+{"method": "POST", "path": "/api/grid/loadshed", "authorized": true, "payload": {"stage": 1}, "real": "2026-12-15T11:49:06Z", "sim_h": 52.234295619858635}
+{"method": "POST", "path": "/api/units/DT-3/setpoint", "authorized": true, "payload": {"mw": 140}, "real": "2026-12-15T11:49:06Z", "sim_h": 52.234300009277135}
+{"method": "POST", "path": "/api/grid/loadshed", "authorized": true, "payload": {"stage": 1}, "real": "2026-12-15T11:52:28Z", "sim_h": 60.2901555977265}
+{"method": "POST", "path": "/api/units/DT-3/fuel/transfer", "authorized": true, "payload": {"source": "backup"}, "real": "2026-12-15T11:54:58Z", "sim_h": 66.33188160055214}

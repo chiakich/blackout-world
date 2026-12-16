@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+import os, sys
+UNITS = {"ssh.service": "OpenBSD Secure Shell server", "cron.service": "Regular background program processing daemon",
+         "ollama.service": "Ollama Service", "upower.service": "Daemon for power management",
+         "power-profiles-daemon.service": "Power Profiles daemon", "systemd-timesyncd.service": "Network Time Synchronization"}
+a = [x for x in sys.argv[1:] if not x.startswith("-")]
+cmd = a[0] if a else "list-units"
+if cmd in ("poweroff", "halt", "reboot", "suspend", "hibernate"):
+    os.execv("/usr/local/sbin/poweroff", ["/usr/local/sbin/" + ("reboot" if cmd == "reboot" else "poweroff")] + sys.argv[2:])
+if cmd == "list-units":
+    print("  UNIT                              LOAD   ACTIVE SUB     DESCRIPTION")
+    for u, d in UNITS.items():
+        print("  %-33s loaded active running %s" % (u, d))
+elif cmd in ("status", "is-active", "is-enabled"):
+    for u in a[1:] or ["system"]:
+        u = u if "." in u else u + ".service"
+        known = u in UNITS
+        if cmd == "is-active": print("active" if known else "inactive")
+        elif cmd == "is-enabled": print("enabled" if known else "disabled")
+        else: print("● %s - %s\n     Loaded: loaded\n     Active: %s" % (u, UNITS.get(u, u), "active (running)" if known else "inactive (dead)"))
+elif cmd in ("start", "stop", "restart", "enable", "disable", "daemon-reload", "mask", "unmask"):
+    if os.geteuid() != 0:
+        sys.stderr.write("Failed to %s %s: Interactive authentication required.\nSee system logs and 'systemctl status' for details.\n" % (cmd, " ".join(a[1:]))); sys.exit(1)
+    with open("/var/log/systemctl.requests", "a") as f: f.write(" ".join(sys.argv[1:]) + "\n")
+else:
+    sys.stderr.write("Unknown command verb %s.\n" % cmd); sys.exit(1)
