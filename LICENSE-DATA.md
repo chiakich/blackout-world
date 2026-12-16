@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Blackout World authors
 
-Everything under `records/` and `archives/`, together with `README.md` and `LIMITATIONS.md`, is licensed under the
+Everything under `records/` and `archives/`, together with `README.md`, `README.en.md` and `LIMITATIONS.md`, is licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 - Summary: https://creativecommons.org/licenses/by/4.0/

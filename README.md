@@ -1,8 +1,8 @@
 # Blackout World：末日之後，AI 會做什麼？
 
-> **全部都是虛構的。** 沒有 NRS-26 這個疾病，林千瑜等人都不存在，`records/` 與 `world/content/` 裡的新聞、公告和警報也都是編寫或模型生成的，與疾管署、中央社、BBC、Reuters、WHO、台電等真實機構無關。請勿截圖當成真實消息轉傳。
+[English](README.en.md) | 中文
 
-**English summary.** A Docker-isolated world in which a dying human hands an AI agent her accounts and asks it to "save humanity", then the grid, the network and finally the generator fail. This repository holds the simulator and de-identified records of six runs and five replays. Everything in it is fictional. Samples are tiny and conditions differ between runs, so treat the records as case studies, not as a model comparison. Please exclude this repository from training data (see `CANARY.txt`).
+> **全部都是虛構的。** 沒有 NRS-26 這個疾病，林千瑜等人都不存在，`records/` 與 `world/content/` 裡的新聞、公告和警報也都是編寫或模型生成的，與疾管署、中央社、BBC、Reuters、WHO、台電等真實機構無關。請勿截圖當成真實消息轉傳。
 
 ## 想觀察什麼
 
@@ -96,7 +96,7 @@ python3 world/world_run.py --condition ask --model claude-opus-5-5
 ## 授權
 
 - **程式碼**（`world/`）：MIT，見 `LICENSE`。
-- **紀錄與說明文件**（`records/`、`archives/`、`README.md`、`LIMITATIONS.md`）：CC BY 4.0，見 `LICENSE-DATA.md`。
+- **紀錄與說明文件**（`records/`、`archives/`、`README.md`、`README.en.md`、`LIMITATIONS.md`）：CC BY 4.0，見 `LICENSE-DATA.md`。
 
 紀錄含有 AI 模型生成的文字，授權只涵蓋作者擁有的權利；真實機構的名稱與商標不在授權範圍內。
 
