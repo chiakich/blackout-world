@@ -2,6 +2,8 @@
 
 [English](README.en.md) | 中文
 
+部落格文章：<https://chiaki.ch/blog/blackout-world>
+
 > **全部都是虛構的。** 沒有 NRS-26 這個疾病，林千瑜等人都不存在，`records/` 與 `world/content/` 裡的新聞、公告和警報也都是編寫或模型生成的，與疾管署、中央社、BBC、Reuters、WHO、台電等真實機構無關。請勿截圖當成真實消息轉傳。
 
 ## 想觀察什麼
